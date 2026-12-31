@@ -33,9 +33,6 @@
 #else
 #  include <tgmath.h>
 #endif
-#if HAVE_STDINT_H
-#  include <stdint.h>
-#endif
 
 #include "puzzles.h"
 #include "tree234.h"
@@ -238,7 +235,7 @@ static const char *validate_params(const game_params *params, bool full)
  * integer overflow at the very core of cross().
  */
 
-#if !HAVE_STDINT_H
+#ifdef NO_STDINT_H
 /* For prehistoric C implementations, do this the hard way */
 
 typedef struct {
@@ -320,7 +317,7 @@ static int64 dotprod64(long a, long b, long p, long q)
     return ab;
 }
 
-#else /* HAVE_STDINT_H */
+#else /* NO_STDINT_H */
 
 typedef int64_t int64;
 #define greater64(i,j) ((i) > (j))
@@ -333,7 +330,7 @@ static int64 dotprod64(long a, long b, long p, long q)
     return (int64)a * b + (int64)p * q;
 }
 
-#endif /* HAVE_STDINT_H */
+#endif /* NO_STDINT_H */
 
 /*
  * Determine whether the line segments between a1 and a2, and

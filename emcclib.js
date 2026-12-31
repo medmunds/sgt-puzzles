@@ -230,7 +230,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_enable_undo_redo(int undo, int redo);
+     * void js_enable_undo_redo(bool undo, bool redo);
      *
      * Set the enabled/disabled states of the undo and redo buttons,
      * after a move.
@@ -401,7 +401,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_canvas_draw_poly(drawing *dr, int *points, int npoints,
+     * void js_canvas_draw_poly(drawing *dr, const int *points, int npoints,
      *                          int fillcolour, int outlinecolour);
      * 
      * Draw a polygon.
@@ -745,7 +745,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_dialog_boolean(int i, const char *title, int initvalue);
+     * void js_dialog_boolean(int i, const char *title, bool initvalue);
      * 
      * Add a boolean control (a checkbox) to the dialog under
      * construction. Checkboxes are generally expected to be sensitive

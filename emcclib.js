@@ -120,7 +120,7 @@ mergeInto(LibraryManager.library, {
      * for passing as the 'menuid' argument in further calls to
      * js_add_preset or this function.
      */
-    js_add_preset_submenu: function(menuid, ptr, value) {
+    js_add_preset_submenu: function(menuid, ptr) {
         var name = UTF8ToString(ptr);
         var item = document.createElement("li");
         // We still create a transparent tick element, even though it
@@ -241,7 +241,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_enable_undo_redo(bool undo, bool redo);
+     * void js_update_key_labels(const char *lsk, const char *csk);
      *
      * Update any labels for the SoftLeft and Enter keys.
      */
@@ -518,7 +518,7 @@ mergeInto(LibraryManager.library, {
 
     /*
      * void js_canvas_draw_text(int x, int y, int halign,
-     *                          const char *colptr, int height,
+     *                          int colour, int height,
      *                          bool monospaced, const char *text);
      * 
      * Draw text. Vertical alignment has been taken care of on the C

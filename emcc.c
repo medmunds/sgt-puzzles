@@ -118,14 +118,14 @@ bool key(int keycode, const char *key, const char *chr, int location,
 void timer_callback(double tplus);
 void command(int n);
 char *get_text_format(void);
-void free_save_file(char *buffer);
+void free_text_format(char *buffer);
 char *get_save_file(void);
 void free_save_file(char *buffer);
 void load_game(void);
 void dlg_return_sval(int index, const char *val);
 void dlg_return_ival(int index, int val);
 void resize_puzzle(int w, int h);
-void restore_puzzle_size(int w, int h);
+void restore_puzzle_size(void);
 void rescale_puzzle(void);
 
 /*
@@ -282,7 +282,7 @@ void resize_puzzle(int w, int h)
 }
 
 /* Called from JS when the user uses the restore button */
-void restore_puzzle_size(int w, int h)
+void restore_puzzle_size(void)
 {
     midend_reset_tilesize(me);
     resize();

@@ -181,7 +181,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_set_colour(int colour_number, char const *colour_string);
+     * void js_set_colour(int colour_number, const char *colour_string);
      *
      * Record a colour string used by the puzzle.
      */
@@ -256,7 +256,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_activate_timer();
+     * void js_activate_timer(void);
      *
      * Start calling the C timer_callback() function every frame.
      * The C code ensures that the activate and deactivate functions
@@ -274,7 +274,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_deactivate_timer();
+     * void js_deactivate_timer(void);
      *
      * Stop calling the C timer_callback() function every frame.
      */
@@ -350,7 +350,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * void js_canvas_clip_rect(drawing *dr, int x, int y, int w, int h);
+     * void js_canvas_clip(drawing *dr, int x, int y, int w, int h);
      * 
      * Set a clipping rectangle.
      */
@@ -664,7 +664,7 @@ mergeInto(LibraryManager.library, {
     },
 
     /*
-     * double js_get_device_pixel_ratio();
+     * double js_get_device_pixel_ratio(void);
      *
      * Return the current device pixel ratio.
      */

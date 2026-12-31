@@ -738,7 +738,8 @@ static int net_solver(int w, int h, unsigned char *tiles,
 	    if (j == 0) {
                 /* If we've ruled out all possible orientations for a
                  * tile, then our puzzle has no solution at all. */
-                return -1;
+                j = -1;
+                goto out;
             }
 
 	    if (j < i) {
@@ -833,6 +834,7 @@ static int net_solver(int w, int h, unsigned char *tiles,
     /*
      * Free up working space.
      */
+  out:
     todo_free(todo);
     sfree(tilestate);
     sfree(edgestate);

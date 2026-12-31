@@ -226,8 +226,10 @@ static void load_prefs(midend *me)
     if (!path)
         return;
     FILE *fp = fopen(path, "r");
-    if (!fp)
+    if (!fp) {
+        sfree(path);
         return;
+    }
     const char *err = midend_load_prefs(me, savefile_read, fp);
     fclose(fp);
     if (err)

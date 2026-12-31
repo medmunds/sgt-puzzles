@@ -802,6 +802,7 @@ static int solver_adjacent_set(struct latin_solver *solver, void *vctx)
         }
     }
 
+    sfree(scratch);
     return nchanged;
 }
 
